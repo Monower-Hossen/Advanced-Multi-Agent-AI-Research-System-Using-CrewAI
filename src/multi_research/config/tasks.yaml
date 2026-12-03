@@ -1,0 +1,81 @@
+research_task:
+  description: >
+    Conduct comprehensive research on {topic}.
+    Identify key concepts, latest developments, important trends,
+    technical details, real-world applications, challenges,
+    and future opportunities.
+
+    Gather information from credible sources.
+    Include relevant examples, evidence, and source references.
+    Avoid unsupported claims and fabricated information.
+
+  expected_output: >
+    A comprehensive research report containing:
+    1. Executive Summary
+    2. Introduction
+    3. Key Concepts and Fundamentals
+    4. Latest Developments and Trends
+    5. Technical Overview
+    6. Real-World Applications
+    7. Challenges and Limitations
+    8. Future Opportunities
+    9. Source References
+
+  agent: senior_research_analyst
+
+fact_checking_task:
+  description: >
+    Carefully review the research findings about {topic}.
+    Verify important factual claims, examine source credibility,
+    identify unsupported statements, detect contradictions,
+    and correct inaccurate information.
+    Do not invent evidence or references.
+  expected_output: >
+    A fact-checking report containing verified claims,
+    source credibility assessments, identified inaccuracies,
+    corrections, and unresolved questions.
+  agent: research_fact_checker
+  context:
+    - research_task
+
+technical_analysis_task:
+  description: >
+    Analyze the technical aspects of {topic} using the initial
+    research findings and fact-checking results.
+    Explain important technologies, architectures, methodologies,
+    technical challenges, practical implementations, and examples.
+  expected_output: >
+    A detailed technical analysis containing technical concepts,
+    methodologies, architectures, implementation examples,
+    applications, and technical limitations.
+  agent: technical_analyst
+  context:
+    - research_task
+    - fact_checking_task
+
+report_writing_task:
+  description: >
+    Create a comprehensive professional research report about
+    {topic} using the initial research, verified findings,
+    and technical analysis.
+    Organize the information logically and maintain an academic
+    writing style. Preserve source references and avoid unsupported
+    claims.
+  expected_output: >
+    A polished research report containing:
+    1. Executive Summary
+    2. Introduction
+    3. Key Concepts
+    4. Latest Developments
+    5. Verified Research Findings
+    6. Technical Analysis
+    7. Real-World Applications
+    8. Challenges and Limitations
+    9. Future Opportunities
+    10. Conclusion
+    11. References
+  agent: professional_report_writer
+  context:
+    - research_task
+    - fact_checking_task
+    - technical_analysis_task

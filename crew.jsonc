@@ -1,0 +1,28 @@
+{
+  "name": "multi_research",
+
+  "agents": ["senior_research_analyst"],
+
+  "tasks": [
+    {
+      "name": "research_the_topic_topic_task",
+
+      "description": "Research the topic {topic} comprehensively. Identify the key concepts, latest developments, important trends, technical details, real-world applications, challenges, and future possibilities. Gather information from credible sources and organize the findings into a structured research report. Include relevant facts, statistics, examples, and source references. Avoid unsupported claims and fabricated information.",
+
+
+      "expected_output": "A detailed, well-structured research report containing an executive summary, introduction, key concepts, latest developments, technical analysis, real-world applications, challenges, future opportunities, and credible source references. All findings must be fact-based, logically organized, and relevant to the given research topic.",
+
+      "agent": "senior_research_analyst"
+
+    }
+
+  ],
+
+  "process": "sequential",
+
+  "verbose": true,
+
+  "memory": true,
+
+  "inputs": {}
+}
